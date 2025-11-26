@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>3D Hammer on Metal Case</title>
+  <!-- Load model-viewer -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.0.1/model-viewer.min.js"></script>
+  <link rel="stylesheet" href="CSS/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Interactive 3D Hammer</h1>
+    <p class="subtitle">Explore the hammer and its case in 3D</p>
+  </header>
+
+  <!-- 3D Model -->
+  <model-viewer id="main-model"
+    src="assets/hammer_on_a_metal_case_the_tools_of_shoemaker_21852.glb"
+    alt="Hammer on a metal case"
+    camera-controls
+    auto-rotate
+    shadow-intensity="1"
+    environment-image="neutral">
+
+    <!-- Hotspot: Hammer Head -->
+    <button slot="hotspot-hammer" 
+      data-position="0m 0.25m 0m" 
+      data-normal="0m 1m 0m" 
+      class="hotspot-label">
+      Hammer Head
+    </button>
+
+    <!-- Hotspot: Metal Case -->
+    <button slot="hotspot-case" 
+      data-position="-0.25m 0m -0.25m" 
+      data-normal="0m 1m 0m" 
+      class="hotspot-label">
+      Metal Case
+    </button>
+  </model-viewer>
+
+  <!-- Toggle Rotation -->
+  <button id="toggle-rotate">Stop Rotation</button>
+
+  <!-- Caption -->
+  <p class="caption">
+    This 3D model shows a hammer resting on a case.  
+    Rotate, zoom, or tap the labels to explore details.
+  </p>
+
+  <footer>
+    <small>Created for MMDD 226 Assignment</small>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
